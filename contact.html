@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Campus Connect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .contact-container {
+      padding: 150px 0 var(--spacing-xxl);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xxl);
+    }
+
+    .contact-info h1 {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .contact-info p {
+      color: var(--color-text-light);
+      margin-bottom: var(--spacing-lg);
+      font-size: 1.1rem;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(66, 133, 244, 0.1);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-form-card {
+      background: var(--color-surface);
+      padding: var(--spacing-xl);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-secondary);
+      font-size: 1rem;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    @media (max-width: 992px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="material-icons">event</span>
+        CampusConnect
+      </div>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+        <button class="mobile-menu-btn">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contact Section -->
+  <section class="container contact-container">
+    
+    <div class="contact-info animate-fade-up delay-100">
+      <h1>Get in Touch</h1>
+      <p>Have questions about an upcoming event? Want to collaborate or invite us to your campus? Drop us a message and our team will get back to you shortly.</p>
+      
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon"><span class="material-icons">location_on</span></div>
+          <div>
+            <h4 style="margin:0;">Headquarters</h4>
+            <p style="margin:0; color:var(--color-text-light);">Tech Incubator, University Campus</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><span class="material-icons">email</span></div>
+          <div>
+            <h4 style="margin:0;">Email Us</h4>
+            <p style="margin:0; color:var(--color-text-light);">support@campusconnect.app</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><span class="material-icons">phone</span></div>
+          <div>
+            <h4 style="margin:0;">Call Us</h4>
+            <p style="margin:0; color:var(--color-text-light);">+1 (555) 123-4567</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate-fade-up delay-200">
+      <div class="contact-form-card">
+        <h3 style="margin-bottom: var(--spacing-md);">Send a Message</h3>
+        <form>
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" class="form-control" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Subject" required>
+          </div>
+          <div class="form-group">
+            <textarea class="form-control" placeholder="Type your message here..." required></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" style="width: 100%; padding: 15px;">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2023 CampusConnect. Designed for Google Student Ambassadors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/darkmode.js"></script>
+</body>
+</html>

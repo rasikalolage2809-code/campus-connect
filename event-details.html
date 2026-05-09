@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details | Campus Connect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .event-banner {
+      height: 40vh;
+      min-height: 300px;
+      margin-top: 80px;
+      background-image: url('https://images.unsplash.com/photo-1591115765373-5207764f72e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    
+    .event-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.3));
+    }
+
+    .banner-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: var(--spacing-xxl) 0;
+      color: white;
+    }
+
+    .event-header h1 {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-sm);
+      color: white;
+    }
+
+    .event-header-meta {
+      display: flex;
+      gap: var(--spacing-lg);
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .event-header-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--spacing-xxl);
+      padding: var(--spacing-xxl) 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: var(--spacing-md);
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--color-primary);
+    }
+
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .agenda-item {
+      display: flex;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--color-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .agenda-time {
+      font-weight: 600;
+      color: var(--color-primary);
+      min-width: 120px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 100px;
+    }
+
+    .registration-card {
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .price-tag {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--spacing-md);
+    }
+
+    /* Countdown Timer */
+    .countdown-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .countdown-item {
+      background: var(--color-bg);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .countdown-item span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .countdown-item label {
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      text-transform: uppercase;
+    }
+
+    /* Speaker Mini Card */
+    .speaker-mini {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      margin-top: var(--spacing-md);
+    }
+
+    .speaker-mini img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: var(--spacing-sm);
+      justify-content: center;
+      margin-top: var(--spacing-lg);
+    }
+
+    .share-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+
+    .share-btn:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    @media (max-width: 992px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .event-header-meta {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+      }
+      .event-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="material-icons">event</span>
+        CampusConnect
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+        <button class="mobile-menu-btn">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <section class="event-banner animate-fade-in">
+    <div class="banner-content">
+      <div class="container event-header animate-fade-up delay-100">
+        <span style="background: var(--color-primary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 15px; display: inline-block;">Hackathon</span>
+        <h1>Google Cloud Innovators Hackathon</h1>
+        <div class="event-header-meta">
+          <span><span class="material-icons">calendar_today</span> Oct 15, 2023</span>
+          <span><span class="material-icons">schedule</span> 09:00 AM - 05:00 PM</span>
+          <span><span class="material-icons">location_on</span> Main Auditorium, Tech Block</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="container">
+    <div class="content-grid">
+      
+      <!-- Left Column: Details -->
+      <div class="main-details animate-fade-up delay-200">
+        <h2 class="section-title">About the Event</h2>
+        <p style="margin-bottom: var(--spacing-lg); color: var(--color-text-light);">
+          Join us for a 24-hour hackathon to build innovative solutions using Google Cloud technologies. 
+          Whether you're a seasoned developer or a curious beginner, this is your chance to learn, collaborate, 
+          and win amazing prizes. Mentors from Google and industry experts will be there to guide you.
+        </p>
+        
+        <h2 class="section-title">Agenda</h2>
+        <div class="agenda-list" style="margin-bottom: var(--spacing-xxl);">
+          <div class="agenda-item">
+            <div class="agenda-time">09:00 AM</div>
+            <div class="agenda-details">
+              <h4>Registration & Breakfast</h4>
+              <p style="color: var(--color-text-light); font-size: 0.9rem;">Check-in, grab some swag and food.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">10:00 AM</div>
+            <div class="agenda-details">
+              <h4>Opening Keynote</h4>
+              <p style="color: var(--color-text-light); font-size: 0.9rem;">Welcome address by Sarah Jenkins.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">11:00 AM</div>
+            <div class="agenda-details">
+              <h4>Hacking Begins!</h4>
+              <p style="color: var(--color-text-light); font-size: 0.9rem;">Teams start working on their projects.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Featured Speaker</h2>
+        <div class="speaker-mini">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Sarah Jenkins">
+          <div>
+            <h4 style="margin: 0;">Sarah Jenkins</h4>
+            <p style="color: var(--color-text-light); font-size: 0.9rem; margin: 0;">Cloud Architect at Google</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar -->
+      <div class="sidebar animate-fade-up delay-300">
+        <div class="glass-card registration-card">
+          <h3 style="margin-bottom: var(--spacing-md);">Registration Closes In:</h3>
+          
+          <div class="countdown-container" id="countdown">
+            <div class="countdown-item"><span id="days">00</span><label>Days</label></div>
+            <div class="countdown-item"><span id="hours">00</span><label>Hours</label></div>
+            <div class="countdown-item"><span id="mins">00</span><label>Mins</label></div>
+            <div class="countdown-item"><span id="secs">00</span><label>Secs</label></div>
+          </div>
+
+          <div class="price-tag">Free</div>
+          <p style="color: var(--color-text-light); margin-bottom: var(--spacing-lg);">45 Seats Available</p>
+          
+          <a href="register.html?event=EVT-001" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">Register Now</a>
+          
+          <button class="btn btn-outline" style="width: 100%; margin-top: var(--spacing-md);">
+            <span class="material-icons">calendar_month</span> Add to Calendar
+          </button>
+
+          <div class="share-buttons">
+            <a href="#" class="share-btn"><span class="material-icons">facebook</span></a>
+            <a href="#" class="share-btn"><span class="material-icons">link</span></a>
+            <a href="#" class="share-btn"><span class="material-icons">email</span></a>
+          </div>
+        </div>
+        
+        <div class="glass-card">
+          <h4 style="margin-bottom: var(--spacing-sm);">Venue</h4>
+          <p style="color: var(--color-text-light); font-size: 0.9rem; margin-bottom: var(--spacing-sm);">
+            Main Auditorium, Tech Block<br>
+            University Campus, Sector 12
+          </p>
+          <!-- Placeholder map -->
+          <div style="width: 100%; height: 150px; background: #ddd; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: #666;">
+            [Map Placeholder]
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2023 CampusConnect. Designed for Google Student Ambassadors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/countdown.js"></script>
+</body>
+</html>

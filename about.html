@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Campus Connect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .about-hero {
+      padding: 150px 0 var(--spacing-xxl);
+      text-align: center;
+      background: linear-gradient(135deg, var(--color-primary), #1a73e8);
+      color: white;
+    }
+
+    .about-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: var(--spacing-md);
+      color: white;
+    }
+
+    .about-hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+
+    .mission-section {
+      padding: var(--spacing-xxl) 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xxl);
+      align-items: center;
+    }
+
+    .mission-image img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mission-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .mission-content p {
+      color: var(--color-text-light);
+      margin-bottom: var(--spacing-md);
+      font-size: 1.1rem;
+    }
+
+    .values-section {
+      padding: var(--spacing-xxl) 0;
+      background: var(--color-surface);
+      text-align: center;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-xl);
+    }
+
+    .value-card {
+      padding: var(--spacing-xl);
+      background: var(--color-bg);
+      border-radius: var(--radius-md);
+      transition: transform var(--transition-fast);
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .value-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(66, 133, 244, 0.1);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md);
+    }
+
+    .value-icon .material-icons {
+      font-size: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .mission-section {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="material-icons">event</span>
+        CampusConnect
+      </div>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html" class="active">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+        <button class="mobile-menu-btn">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="about-hero animate-fade-in">
+    <div class="container">
+      <h1>Empowering Student Communities</h1>
+      <p>We are a passionate team of developers and student ambassadors dedicated to bringing world-class tech events to our campus. Built with modern web technologies to serve the leaders of tomorrow.</p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="container mission-section animate-fade-up delay-100">
+    <div class="mission-content">
+      <h2>Our Mission</h2>
+      <p>CampusConnect was created to bridge the gap between academic learning and industry experience. We provide a platform that makes discovering, registering, and managing campus events effortless and engaging.</p>
+      <p>Through our partnership with Google Student Ambassadors and local tech communities, we aim to deliver premium learning experiences that inspire innovation and foster collaboration.</p>
+      <a href="contact.html" class="btn btn-primary" style="margin-top: var(--spacing-md);">Get in Touch</a>
+    </div>
+    <div class="mission-image">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team collaborating">
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="values-section animate-fade-up delay-200">
+    <div class="container">
+      <h2 style="font-size: 2.5rem;">Our Core Values</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon"><span class="material-icons">lightbulb</span></div>
+          <h3>Innovation</h3>
+          <p style="color: var(--color-text-light); margin-top: 10px;">Embracing new technologies and creative solutions to solve campus challenges.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="color: var(--color-success); background: rgba(52, 168, 83, 0.1);"><span class="material-icons">group</span></div>
+          <h3>Community</h3>
+          <p style="color: var(--color-text-light); margin-top: 10px;">Fostering an inclusive environment where students can learn and grow together.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="color: var(--color-warning); background: rgba(251, 188, 5, 0.1);"><span class="material-icons">rocket_launch</span></div>
+          <h3>Growth</h3>
+          <p style="color: var(--color-text-light); margin-top: 10px;">Providing opportunities for personal and professional development through events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2023 CampusConnect. Designed for Google Student Ambassadors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/darkmode.js"></script>
+</body>
+</html>

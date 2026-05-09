@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Campus Connect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .page-header {
+      padding: 150px 0 var(--spacing-xl);
+      text-align: center;
+    }
+
+    /* Filter tabs */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-xl);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: var(--radius-round);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-weight: 500;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+
+    /* Masonry Layout Approximation using CSS columns */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: var(--spacing-md);
+      padding-bottom: var(--spacing-xxl);
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: var(--spacing-md);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform var(--transition-slow);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .gallery-overlay .material-icons {
+      color: white;
+      font-size: 3rem;
+      transform: scale(0.5);
+      transition: transform var(--transition-normal);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item:hover .gallery-overlay .material-icons {
+      transform: scale(1);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-normal);
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+      transform: scale(0.9);
+      transition: transform var(--transition-normal);
+    }
+
+    .lightbox.active img {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 992px) {
+      .masonry-grid { column-count: 2; }
+    }
+
+    @media (max-width: 576px) {
+      .masonry-grid { column-count: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="material-icons">event</span>
+        CampusConnect
+      </div>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+        <button class="mobile-menu-btn">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header animate-fade-in">
+    <div class="container">
+      <h1 style="font-size: 3rem; margin-bottom: 10px;">Event Gallery</h1>
+      <p style="color: var(--color-text-light); max-width: 600px; margin: 0 auto;">
+        Relive the best moments from our past tech events and community meetups.
+      </p>
+    </div>
+  </header>
+
+  <section class="container animate-fade-up delay-100">
+    <!-- Filters -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="hackathon">Hackathons</button>
+      <button class="filter-btn" data-filter="workshop">Workshops</button>
+      <button class="filter-btn" data-filter="community">Community</button>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="masonry-grid" id="galleryGrid">
+      
+      <div class="gallery-item" data-category="hackathon">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hackathon 1">
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="workshop">
+        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Workshop 1">
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="community">
+        <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community 1">
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="hackathon">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hackathon 2">
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="workshop">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Workshop 2">
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="community">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community 2">
+        <div class="gallery-overlay"><span class="material-icons">zoom_in</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="material-icons lightbox-close" id="lightboxClose">close</span>
+    <img src="" alt="Enlarged image" id="lightboxImg">
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2023 CampusConnect. Designed for Google Student Ambassadors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Campus Connect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, var(--color-bg) 0%, rgba(66, 133, 244, 0.05) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .register-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px var(--spacing-md) var(--spacing-xxl);
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .form-header h2 {
+      font-size: 2rem;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: var(--spacing-xs);
+      color: var(--color-text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-secondary);
+      font-size: 1rem;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2);
+    }
+
+    .form-row {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .error-msg {
+      color: var(--color-danger);
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* Ticket Modal */
+    .modal {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-normal);
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .ticket-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      width: 90%;
+      max-width: 400px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform var(--transition-normal);
+    }
+
+    .modal.active .ticket-card {
+      transform: translateY(0);
+    }
+
+    .ticket-header {
+      background: var(--color-primary);
+      color: white;
+      padding: var(--spacing-lg);
+      text-align: center;
+      position: relative;
+    }
+
+    .ticket-body {
+      padding: var(--spacing-xl);
+      text-align: center;
+    }
+
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      margin: var(--spacing-md) 0;
+      padding: 10px;
+      background: white;
+      border-radius: var(--radius-sm);
+    }
+    
+    .ticket-info {
+      text-align: left;
+      margin-top: var(--spacing-md);
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html" style="display:flex; align-items:center; gap: 5px;">
+          <span class="material-icons">event</span> CampusConnect
+        </a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="register-wrapper">
+    <div class="register-container">
+      <div class="glass-card animate-fade-up">
+        <div class="form-header">
+          <h2>Secure Your Spot</h2>
+          <p class="text-light" style="color: var(--color-text-light);">Fill out the details below to register.</p>
+        </div>
+
+        <form id="registrationForm">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+            <div class="error-msg" id="nameError">Please enter a valid name.</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+              <div class="error-msg" id="emailError">Please enter a valid email.</div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" placeholder="+1 234 567 8900" required>
+              <div class="error-msg" id="phoneError">Please enter a valid phone number.</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="college">College / University</label>
+            <input type="text" id="college" class="form-control" placeholder="University of Technology" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="department">Department</label>
+              <select id="department" class="form-control" required>
+                <option value="">Select Department</option>
+                <option value="cs">Computer Science</option>
+                <option value="it">Information Tech</option>
+                <option value="ee">Electrical Eng</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="year">Year of Study</label>
+              <select id="year" class="form-control" required>
+                <option value="">Select Year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+                <option value="grad">Graduate</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: var(--spacing-md);" id="submitBtn">
+            Complete Registration
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Modal -->
+  <div class="modal" id="ticketModal">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <h3 style="margin-bottom: 5px;">Registration Successful!</h3>
+        <p style="font-size: 0.9rem; opacity: 0.9;">Here is your event pass</p>
+        <button id="closeModal" style="position: absolute; top: 15px; right: 15px; color: white;">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="ticket-body">
+        <h4 id="ticketName" style="font-size: 1.2rem; color: var(--color-primary);">John Doe</h4>
+        <p id="ticketId" style="color: var(--color-text-light); font-size: 0.8rem;">ID: CC-12345678</p>
+        
+        <div id="qrcode"></div>
+        
+        <div class="ticket-info">
+          <p><strong>Event:</strong> Google Cloud Innovators Hackathon</p>
+          <p><strong>Date:</strong> Oct 15, 2023</p>
+          <p><strong>Venue:</strong> Main Auditorium</p>
+        </div>
+
+        <a href="student-dashboard.html" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-lg);">Go to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/darkmode.js"></script>
+  <!-- QRCode.js Library from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="js/validation.js"></script>
+  <script src="js/qr.js"></script>
+</body>
+</html>

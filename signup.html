@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Campus Connect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, var(--color-bg) 0%, rgba(52, 168, 83, 0.05) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px var(--spacing-md) var(--spacing-xxl);
+    }
+
+    .auth-container {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-secondary);
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-success);
+    }
+
+    .form-row {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: white;
+      color: #333;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      margin-top: var(--spacing-md);
+      transition: all var(--transition-fast);
+    }
+
+    .google-btn:hover {
+      background: #f8f9fa;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .google-btn img {
+      width: 20px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: var(--spacing-lg) 0;
+      color: var(--color-text-light);
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .divider:not(:empty)::before { margin-right: .25em; }
+    .divider:not(:empty)::after { margin-left: .25em; }
+
+    .error-msg {
+      color: var(--color-danger);
+      background: rgba(234, 67, 53, 0.1);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--spacing-md);
+      font-size: 0.9rem;
+      display: none;
+    }
+    
+    .btn-success {
+      background-color: var(--color-success);
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-success:hover {
+      background-color: #2d9249;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html" style="display:flex; align-items:center; gap: 5px;">
+          <span class="material-icons">event</span> CampusConnect
+        </a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-container">
+      <div class="glass-card animate-fade-up">
+        <div class="auth-header">
+          <h2>Create an Account</h2>
+          <p style="color: var(--color-text-light);">Join the community today.</p>
+        </div>
+
+        <div id="authError" class="error-msg"></div>
+
+        <form id="signupForm">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="firstName" class="form-control" placeholder="First Name" required>
+            </div>
+            <div class="form-group">
+              <input type="text" id="lastName" class="form-control" placeholder="Last Name" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" class="form-control" placeholder="Email Address" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="password" class="form-control" placeholder="Password (Min 6 chars)" required>
+          </div>
+          <div class="form-group">
+            <select id="role" class="form-control" required>
+              <option value="student">Student</option>
+              <option value="admin">Administrator / Ambassador</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-success" style="width: 100%; padding: 12px; border-radius: var(--radius-round);">Create Account</button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <button id="googleSignIn" class="google-btn">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+          Sign up with Google
+        </button>
+
+        <p style="text-align:center; margin-top: var(--spacing-lg); font-size: 0.9rem;">
+          Already have an account? <a href="login.html" style="color: var(--color-success); font-weight:500;">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

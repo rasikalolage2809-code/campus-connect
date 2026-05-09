@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Campus Connect</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="material-icons">event</span>
+        CampusConnect
+      </div>
+    </div>
+    <div class="sidebar-menu">
+      <a href="#" class="menu-item active">
+        <span class="material-icons">dashboard</span>
+        Dashboard
+      </a>
+      <a href="#" class="menu-item">
+        <span class="material-icons">event_note</span>
+        Manage Events
+      </a>
+      <a href="#" class="menu-item">
+        <span class="material-icons">people</span>
+        Registrations
+      </a>
+      <a href="#" class="menu-item">
+        <span class="material-icons">campaign</span>
+        Speakers
+      </a>
+      <a href="#" class="menu-item">
+        <span class="material-icons">bar_chart</span>
+        Analytics
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="index.html" class="menu-item" style="color: var(--color-danger);">
+        <span class="material-icons">logout</span>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <header class="topbar">
+      <button class="btn btn-glass" id="sidebarToggle" style="padding: 8px;">
+        <span class="material-icons">menu</span>
+      </button>
+      
+      <div class="user-profile">
+        <button class="theme-toggle" id="theme-toggle" style="margin-right: 15px;">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+        <div class="user-avatar">A</div>
+        <div style="display:flex; flex-direction:column;">
+          <span style="font-weight:600; font-size:0.9rem;">Admin User</span>
+          <span style="color:var(--color-text-light); font-size:0.8rem;">Super Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <h1>Overview</h1>
+        <p style="color: var(--color-text-light);">Welcome back, here's what's happening today.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="overview-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><span class="material-icons">people</span></div>
+          <div class="stat-info">
+            <h4>Total Registrations</h4>
+            <h2>1,284</h2>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><span class="material-icons">event</span></div>
+          <div class="stat-info">
+            <h4>Active Events</h4>
+            <h2>12</h2>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon yellow"><span class="material-icons">visibility</span></div>
+          <div class="stat-info">
+            <h4>Page Views</h4>
+            <h2>45.2K</h2>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><span class="material-icons">local_activity</span></div>
+          <div class="stat-info">
+            <h4>Tickets Scanned</h4>
+            <h2>840</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts & Tables -->
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Registration Trends</h3>
+            <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">This Week</button>
+          </div>
+          <!-- Chart.js Canvas -->
+          <canvas id="registrationChart" style="width: 100%; height: 300px;"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Recent Registrations</h3>
+          </div>
+          <table class="modern-table" id="registrationsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Event ID</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- File Upload UI for Firebase Storage -->
+      <div class="dashboard-grid" style="margin-top: var(--spacing-lg);">
+        <div class="panel" style="grid-column: 1 / -1;">
+          <div class="panel-header">
+            <h3><span class="material-icons" style="vertical-align: middle; margin-right: 5px;">cloud_upload</span> Upload Event Assets</h3>
+          </div>
+          <div id="dropzone" style="border: 2px dashed var(--color-primary); padding: 40px; text-align: center; border-radius: var(--radius-md); cursor: pointer; transition: background 0.3s;">
+            <span class="material-icons" style="font-size: 3rem; color: var(--color-primary);">cloud_upload</span>
+            <p style="margin-top: 10px; color: var(--color-text-light);">Drag & drop files here, or click to select files</p>
+            <input type="file" id="fileInput" multiple style="display: none;">
+          </div>
+          <div id="uploadProgressContainer" style="margin-top: 20px; display: none;">
+            <div style="display:flex; justify-content:space-between; font-size: 0.9rem; margin-bottom: 5px;">
+              <span>Uploading...</span>
+              <span id="uploadPercent">0%</span>
+            </div>
+            <div style="width: 100%; height: 8px; background: var(--color-border); border-radius: 4px; overflow: hidden;">
+              <div id="progressBar" style="width: 0%; height: 100%; background: var(--color-primary); transition: width 0.3s;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/darkmode.js"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events Directory | Campus Connect</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/darkmode.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .page-header {
+      padding: 120px 0 var(--spacing-xl);
+      background: linear-gradient(135deg, var(--color-primary), #1a73e8);
+      color: white;
+      text-align: center;
+    }
+    
+    .page-header h1 {
+      color: white;
+      font-size: 3rem;
+      margin-bottom: var(--spacing-sm);
+    }
+    
+    .search-filter-section {
+      padding: var(--spacing-xl) 0;
+      background: var(--color-surface);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 10;
+    }
+    
+    .filters-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .search-box {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border-radius: var(--radius-round);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-secondary);
+      font-size: 1rem;
+      background: var(--color-bg);
+      color: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+    
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2);
+    }
+    
+    .search-box .material-icons {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-light);
+    }
+    
+    .filter-tabs {
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+    
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-round);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+    
+    /* Reusing event card styles from landing page but customized */
+    .events-directory {
+      padding: var(--spacing-xxl) 0;
+      min-height: 50vh;
+    }
+    
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--spacing-xl);
+    }
+    
+    .event-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .event-image {
+      height: 200px;
+      position: relative;
+    }
+    
+    .event-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .event-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--color-primary);
+      color: white;
+      padding: 5px 15px;
+      border-radius: var(--radius-round);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .event-details {
+      padding: var(--spacing-lg);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .event-title {
+      font-size: 1.25rem;
+      margin-bottom: var(--spacing-sm);
+    }
+    
+    .event-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+      margin-bottom: var(--spacing-lg);
+    }
+    
+    .event-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .event-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: var(--spacing-xxl) 0;
+      color: var(--color-text-light);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <span class="material-icons">event</span>
+        CampusConnect
+      </div>
+      
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="speakers.html">Speakers</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+          <span class="material-icons" id="theme-icon">dark_mode</span>
+        </button>
+        <a href="admin-dashboard.html" class="btn btn-outline" style="padding: 8px 16px;">Login</a>
+        <a href="register.html" class="btn btn-primary">Sign Up</a>
+        <button class="mobile-menu-btn">
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header animate-fade-in">
+    <div class="container">
+      <h1>Discover Events</h1>
+      <p>Find and register for the best tech events on campus.</p>
+    </div>
+  </header>
+
+  <!-- Search & Filters -->
+  <section class="search-filter-section">
+    <div class="container filters-container animate-fade-up delay-100">
+      <div class="search-box">
+        <span class="material-icons">search</span>
+        <input type="text" id="searchInput" placeholder="Search events by name, category, or speaker...">
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+        <button class="filter-btn" data-filter="past">Past Events</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Grid -->
+  <section class="events-directory">
+    <div class="container">
+      <div class="events-grid" id="eventsContainer">
+        <!-- Events will be populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2023 CampusConnect. Designed for Google Student Ambassadors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script type="module" src="js/events.js"></script>
+</body>
+</html>
